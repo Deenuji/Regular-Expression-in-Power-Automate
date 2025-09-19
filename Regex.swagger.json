@@ -1,0 +1,128 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Regex Actions",
+    "description": "Regex Power Automate Custom Actions",
+    "version": "1.0"
+  },
+  "host": "make.powerautomate.com",
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [],
+  "produces": [],
+  "paths": {
+    "/RegularExpression": {
+      "post": {
+        "responses": {
+          "default": {
+            "description": "default",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "string",
+                  "description": "The supplied string to search for a match.",
+                  "title": "Text to Match"
+                },
+                "pattern": {
+                  "type": "string",
+                  "description": "The supplied .NET regular expression pattern to match.",
+                  "title": "Regular Expression"
+                },
+                "matches": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "Groups": {
+                        "type": "object"
+                      },
+                      "Success": {
+                        "type": "boolean"
+                      },
+                      "Name": {
+                        "type": "string"
+                      },
+                      "Captures": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      },
+                      "Index": {
+                        "type": "integer"
+                      },
+                      "Length": {
+                        "type": "integer"
+                      },
+                      "Value": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "description": "An array of the Match objects found by the search. If no matches are found, the method returns an empty array.",
+                  "title": "Matches"
+                },
+                "isMatch": {
+                  "type": "boolean",
+                  "description": "Indicates whether the .NET regular expression finds a match in the input string.",
+                  "title": "IsMatch"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Regular Expression",
+        "description": "Searches the specified input string for all occurrences of a specified .NET regular expression, using the specified matching options.",
+        "operationId": "RegularExpression",
+        "parameters": [
+          {
+            "name": "value",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "string",
+                  "description": "The string to search for a match",
+                  "title": "Text to Match"
+                },
+                "pattern": {
+                  "type": "string",
+                  "description": "The .NET regular expression pattern to match",
+                  "title": "Regular Expression"
+                },
+                "options": {
+                  "title": "Regex Options",
+                  "description": "Value that specifies options for matching",
+                  "type": "string",
+                  "enum": [
+                    "None",
+                    "IgnoreCase",
+                    "Singleline",
+                    "Multiline"
+                  ],
+                  "default": "IgnoreCase"
+                }
+              },
+              "required": [
+                "options",
+                "pattern",
+                "input"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {},
+  "parameters": {},
+  "responses": {},
+  "securityDefinitions": {},
+  "security": [],
+  "tags": []
+}
